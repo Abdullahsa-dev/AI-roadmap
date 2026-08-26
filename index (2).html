@@ -1,0 +1,1006 @@
+<!DOCTYPE html>
+<html lang="en" dir="ltr">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>AI/ML Engineer Roadmap</title>
+<link href="https://fonts.googleapis.com/css2?family=Cairo:wght@300;400;600;700;900&family=Inter:wght@300;400;500;600;700;800&family=JetBrains+Mono:wght@400;500;700&display=swap" rel="stylesheet">
+<style>
+  :root {
+    --bg: #080b10;
+    --bg2: #0d1219;
+    --bg3: #121824;
+    --card: #111722;
+    --card2: #161d2b;
+    --line: #1e2839;
+    --line2: #2a3548;
+    --em: #10b981;
+    --em2: #34d399;
+    --am: #f59e0b;
+    --sk: #38bdf8;
+    --vi: #a78bfa;
+    --rd: #f43f5e;
+    --tx: #e2e8f0;
+    --tx2: #94a3b8;
+    --tx3: #556579;
+    --mono: 'JetBrains Mono', monospace;
+  }
+  * { margin:0; padding:0; box-sizing:border-box; }
+  html { scroll-behavior: smooth; }
+  body {
+    font-family: 'Inter', 'Cairo', sans-serif;
+    background: var(--bg);
+    color: var(--tx);
+    line-height: 1.65;
+    overflow-x: hidden;
+  }
+  body[dir="rtl"] { font-family: 'Cairo', 'Inter', sans-serif; }
+  body::before {
+    content:''; position:fixed; inset:0; z-index:0; pointer-events:none;
+    background:
+      radial-gradient(ellipse 70% 45% at 15% 5%, rgba(16,185,129,0.10) 0%, transparent 60%),
+      radial-gradient(ellipse 50% 40% at 85% 60%, rgba(56,189,248,0.07) 0%, transparent 60%);
+  }
+
+  /* ===== TOP BAR ===== */
+  .topbar {
+    position: sticky; top: 0; z-index: 100;
+    background: rgba(8,11,16,0.85);
+    backdrop-filter: blur(12px);
+    border-bottom: 1px solid var(--line);
+  }
+  .topbar-inner {
+    max-width: 1000px; margin: 0 auto; padding: 12px 24px;
+    display: flex; align-items: center; gap: 16px;
+  }
+  .brand {
+    font-family: var(--mono); font-size: 0.85rem; font-weight: 700;
+    color: var(--em); letter-spacing: -0.5px;
+  }
+  .prog-track {
+    flex: 1; height: 4px; background: var(--bg3);
+    border-radius: 100px; overflow: hidden;
+  }
+  .prog-fill {
+    height: 100%; width: 0%;
+    background: linear-gradient(90deg, var(--em), var(--sk));
+    border-radius: 100px; transition: width 0.15s linear;
+  }
+  .lang-btn {
+    font-family: var(--mono); font-size: 0.75rem; font-weight: 700;
+    padding: 6px 14px; border-radius: 8px; cursor: pointer;
+    background: var(--card2); border: 1px solid var(--line2); color: var(--tx2);
+    transition: all 0.2s; white-space: nowrap;
+  }
+  .lang-btn:hover { border-color: var(--em); color: var(--em); }
+
+  .wrap { position: relative; z-index: 1; max-width: 1000px; margin: 0 auto; padding: 0 24px; }
+
+  /* ===== HERO ===== */
+  .hero { padding: 72px 0 56px; }
+  .kicker {
+    font-family: var(--mono); font-size: 0.72rem; font-weight: 700;
+    letter-spacing: 2.5px; text-transform: uppercase; color: var(--em);
+    margin-bottom: 18px;
+  }
+  .hero h1 {
+    font-size: clamp(2rem, 5.5vw, 3.4rem); font-weight: 800;
+    line-height: 1.1; letter-spacing: -1.5px; margin-bottom: 20px;
+  }
+  .hero h1 em {
+    font-style: normal;
+    background: linear-gradient(120deg, var(--em2), var(--sk));
+    -webkit-background-clip: text; -webkit-text-fill-color: transparent; background-clip: text;
+  }
+  .hero p { font-size: 1.08rem; color: var(--tx2); max-width: 620px; }
+
+  .facts {
+    display: flex; gap: 28px; flex-wrap: wrap; margin-top: 36px;
+    padding-top: 28px; border-top: 1px solid var(--line);
+  }
+  .fact-n {
+    font-family: var(--mono); font-size: 1.6rem; font-weight: 700; color: var(--em2);
+    line-height: 1;
+  }
+  .fact-l { font-size: 0.78rem; color: var(--tx3); margin-top: 6px; }
+
+  /* ===== REALITY BOX ===== */
+  .reality {
+    background: linear-gradient(135deg, rgba(244,63,94,0.06), rgba(245,158,11,0.04));
+    border: 1px solid rgba(244,63,94,0.2);
+    border-radius: 14px; padding: 22px 26px; margin-bottom: 56px;
+  }
+  .reality-h {
+    font-family: var(--mono); font-size: 0.72rem; font-weight: 700;
+    letter-spacing: 1.5px; text-transform: uppercase; color: var(--rd);
+    margin-bottom: 12px;
+  }
+  .reality p { font-size: 0.92rem; color: var(--tx2); }
+
+
+  /* ===== TRACK SWITCHER ===== */
+  .tracks {
+    display: grid; grid-template-columns: repeat(auto-fit, minmax(280px,1fr));
+    gap: 14px; margin-bottom: 44px;
+  }
+  .trk {
+    background: var(--card); border: 2px solid var(--line);
+    border-radius: 16px; padding: 22px 24px; cursor: pointer;
+    transition: all 0.25s; text-align: start;
+  }
+  .trk:hover { border-color: var(--line2); background: var(--card2); }
+  .trk.on { border-color: var(--em); background: var(--card2); }
+  .trk-k {
+    font-family: var(--mono); font-size: 0.68rem; font-weight: 700;
+    letter-spacing: 2px; text-transform: uppercase; color: var(--tx3);
+    margin-bottom: 10px;
+  }
+  .trk.on .trk-k { color: var(--em); }
+  .trk-t { font-size: 1.15rem; font-weight: 800; margin-bottom: 7px; letter-spacing: -0.4px; }
+  .trk-d { font-size: 0.85rem; color: var(--tx2); }
+  .trk-m {
+    font-family: var(--mono); font-size: 0.7rem; color: var(--tx3);
+    margin-top: 14px; padding-top: 12px; border-top: 1px solid var(--line);
+    display: flex; gap: 14px; flex-wrap: wrap;
+  }
+  .track-body { display: none; }
+  .track-body.on { display: block; }
+
+  /* ===== TIMELINE ===== */
+  .tl { position: relative; padding-bottom: 40px; }
+  .tl::before {
+    content:''; position: absolute; top: 12px; bottom: 60px; width: 2px;
+    background: linear-gradient(180deg, var(--em), var(--sk), var(--vi), var(--line));
+    inset-inline-start: 21px;
+  }
+
+  .node { position: relative; padding-inline-start: 62px; margin-bottom: 20px; }
+  .dot {
+    position: absolute; inset-inline-start: 0; top: 6px;
+    width: 44px; height: 44px; border-radius: 12px;
+    display: flex; align-items: center; justify-content: center;
+    font-family: var(--mono); font-weight: 700; font-size: 0.95rem;
+    background: var(--bg2); border: 2px solid var(--line2); color: var(--tx3);
+    transition: all 0.3s; z-index: 2;
+  }
+  .node.open .dot, .node:hover .dot { border-color: var(--em); color: var(--em); background: var(--bg3); }
+
+  .head {
+    background: var(--card); border: 1px solid var(--line);
+    border-radius: 14px; padding: 18px 22px; cursor: pointer;
+    transition: all 0.25s; display: flex; align-items: center; gap: 14px; flex-wrap: wrap;
+  }
+  .head:hover { border-color: var(--line2); background: var(--card2); }
+  .node.open .head { border-color: var(--em); border-bottom-left-radius: 0; border-bottom-right-radius: 0; }
+  .h-title { font-size: 1.05rem; font-weight: 700; flex: 1; min-width: 160px; }
+  .h-meta {
+    font-family: var(--mono); font-size: 0.72rem; color: var(--tx3);
+    display: flex; gap: 12px; flex-wrap: wrap;
+  }
+  .chev { color: var(--tx3); transition: transform 0.25s; font-size: 0.9rem; }
+  .node.open .chev { transform: rotate(90deg); color: var(--em); }
+  body[dir="rtl"] .chev { transform: rotate(180deg); }
+  body[dir="rtl"] .node.open .chev { transform: rotate(90deg); }
+
+  .body {
+    display: none;
+    background: var(--bg2); border: 1px solid var(--em); border-top: none;
+    border-radius: 0 0 14px 14px; padding: 24px 22px;
+  }
+  .node.open .body { display: block; }
+
+  .grid { display: grid; grid-template-columns: repeat(auto-fit, minmax(230px,1fr)); gap: 24px; }
+  .col-h {
+    font-family: var(--mono); font-size: 0.68rem; font-weight: 700;
+    letter-spacing: 1.5px; text-transform: uppercase; color: var(--tx3);
+    margin-bottom: 12px; padding-bottom: 8px; border-bottom: 1px solid var(--line);
+  }
+  .li { font-size: 0.86rem; color: var(--tx2); padding: 5px 0; display: flex; gap: 9px; }
+  .li::before { content:'▸'; color: var(--em); flex-shrink: 0; }
+  .li.warn::before { content:'!'; color: var(--am); font-weight: 700; }
+
+  .res { display: block; font-size: 0.83rem; color: var(--sk); text-decoration: none; padding: 5px 0; }
+  .res:hover { text-decoration: underline; }
+  .res small { display: block; color: var(--tx3); font-size: 0.74rem; }
+
+  .proj {
+    margin-top: 22px; padding: 16px 18px; background: var(--bg3);
+    border-radius: 10px; border-inline-start: 3px solid var(--am);
+  }
+  .proj-h {
+    font-family: var(--mono); font-size: 0.68rem; font-weight: 700;
+    letter-spacing: 1.5px; text-transform: uppercase; color: var(--am); margin-bottom: 8px;
+  }
+  .proj-t { font-weight: 700; font-size: 0.95rem; margin-bottom: 5px; }
+  .proj-d { font-size: 0.85rem; color: var(--tx2); }
+
+  .tags { display: flex; gap: 7px; flex-wrap: wrap; margin-top: 14px; }
+  .tag {
+    font-family: var(--mono); font-size: 0.68rem; font-weight: 500;
+    padding: 3px 9px; border-radius: 6px;
+    background: var(--bg3); border: 1px solid var(--line2); color: var(--tx2);
+  }
+
+  /* ===== SECTION ===== */
+  .sec { margin: 72px 0; }
+  .sec-h {
+    font-size: 1.5rem; font-weight: 800; letter-spacing: -0.5px;
+    margin-bottom: 8px;
+  }
+  .sec-p { color: var(--tx2); font-size: 0.95rem; margin-bottom: 28px; }
+
+  /* ===== TOOLS ===== */
+  .tools { display: flex; flex-direction: column; gap: 8px; }
+  .tool {
+    display: flex; align-items: center; gap: 14px; padding: 13px 17px;
+    background: var(--card); border: 1px solid var(--line); border-radius: 11px;
+    text-decoration: none; color: inherit; transition: all 0.2s;
+  }
+  .tool:hover { border-color: var(--sk); background: var(--card2); }
+  .tool-n {
+    font-family: var(--mono); font-size: 0.9rem; font-weight: 700;
+    min-width: 130px; flex-shrink: 0;
+  }
+  .tool-d { font-size: 0.83rem; color: var(--tx2); flex: 1; }
+  .tool-c {
+    font-family: var(--mono); font-size: 0.68rem; padding: 3px 9px;
+    border-radius: 5px; flex-shrink: 0;
+    background: rgba(16,185,129,0.1); color: var(--em2); border: 1px solid rgba(16,185,129,0.2);
+  }
+
+  /* ===== TRAPS ===== */
+  .trap {
+    padding: 16px 20px; background: var(--card); border: 1px solid var(--line);
+    border-inline-start: 3px solid var(--rd); border-radius: 0 11px 11px 0;
+    margin-bottom: 10px;
+  }
+  body[dir="rtl"] .trap { border-radius: 11px 0 0 11px; }
+  .trap-t { font-weight: 700; font-size: 0.92rem; margin-bottom: 5px; color: var(--rd); }
+  .trap-d { font-size: 0.85rem; color: var(--tx2); }
+
+  /* ===== FOOT ===== */
+  .foot {
+    text-align: center; padding: 48px 0 36px;
+    border-top: 1px solid var(--line); margin-top: 56px;
+    font-size: 0.82rem; color: var(--tx3);
+  }
+  .foot b { color: var(--em2); font-weight: 700; }
+
+  @media (max-width: 640px) {
+    .node { padding-inline-start: 52px; }
+    .dot { width: 38px; height: 38px; font-size: 0.85rem; }
+    .tl::before { inset-inline-start: 18px; }
+    .tool-n { min-width: auto; }
+    .tool { flex-wrap: wrap; }
+  }
+</style>
+</head>
+<body dir="ltr">
+
+<div class="topbar">
+  <div class="topbar-inner">
+    <span class="brand">~/ai-roadmap</span>
+    <div class="prog-track"><div class="prog-fill" id="pf"></div></div>
+    <button class="lang-btn" onclick="tog()" id="lb">العربية</button>
+  </div>
+</div>
+
+<div class="wrap">
+
+<div class="hero">
+  <div class="kicker" data-en="AI Career Roadmap" data-ar="خارطة طريق مهنة الذكاء الاصطناعي">AI Career Roadmap</div>
+  <h1 data-en="Two roads into <em>artificial intelligence</em>. Pick yours." data-ar="طريقان إلى <em>الذكاء الاصطناعي</em>. اختر طريقك.">Two roads into <em>artificial intelligence</em>. Pick yours.</h1>
+  <p data-en="Build the models yourself, or build products with the models that exist. Both are real careers. Every phase below has prerequisites, free resources, and a project you must finish before moving on." data-ar="ابنِ النماذج بنفسك، أو ابنِ منتجات بالنماذج الموجودة. كلاهما مسار مهني حقيقي. كل مرحلة أدناه لها متطلبات ومصادر مجانية ومشروع يجب إنهاؤه قبل الانتقال.">Build the models yourself, or build products with the models that exist. Both are real careers. Every phase below has prerequisites, free resources, and a project you must finish before moving on.</p>
+
+  <div class="facts">
+    <div><div class="fact-n">2</div><div class="fact-l" data-en="career tracks" data-ar="مسارات مهنية">career tracks</div></div>
+    <div><div class="fact-n">12</div><div class="fact-l" data-en="phases total" data-ar="مرحلة إجمالاً">phases total</div></div>
+    <div><div class="fact-n">12</div><div class="fact-l" data-en="portfolio projects" data-ar="مشاريع للمعرض">portfolio projects</div></div>
+    <div><div class="fact-n">$0</div><div class="fact-l" data-en="required cost" data-ar="التكلفة المطلوبة">required cost</div></div>
+  </div>
+</div>
+
+<div class="reality">
+  <div class="reality-h" data-en="Read this first" data-ar="اقرأ هذا أولاً">Read this first</div>
+  <p data-en="These two tracks are not ranked — they are different jobs. Track A is math-heavy and slow: months of linear algebra before you train anything interesting, and the ceiling arrives fast if you skip it. Track B ships useful things in weeks, but plateaus if you never learn what is happening underneath. Most people should start with Track B, ship something real, then decide whether they want to go deeper into Track A." data-ar="هذان المساران غير مرتّبين بالأفضلية — هما وظيفتان مختلفتان. المسار أ رياضي مكثّف وبطيء: شهور من الجبر الخطي قبل تدريب أي شيء مثير، والسقف يأتي سريعاً إن تخطّيتها. المسار ب ينشر أشياء مفيدة خلال أسابيع، لكنه يتوقّف إن لم تتعلّم ما يجري تحت السطح. معظم الناس يجب أن يبدأوا بالمسار ب، ينشروا شيئاً حقيقياً، ثم يقرّروا إن أرادوا التعمّق في المسار أ.">These two tracks are not ranked — they are different jobs. Track A is math-heavy and slow: months of linear algebra before you train anything interesting, and the ceiling arrives fast if you skip it. Track B ships useful things in weeks, but plateaus if you never learn what is happening underneath. Most people should start with Track B, ship something real, then decide whether they want to go deeper into Track A.</p>
+</div>
+
+<div class="tracks">
+  <button class="trk on" id="tA" onclick="st('A')">
+    <div class="trk-k" data-en="Track A" data-ar="المسار أ">Track A</div>
+    <div class="trk-t" data-en="Build the models" data-ar="ابنِ النماذج">Build the models</div>
+    <div class="trk-d" data-en="Math, training, architectures. You create the intelligence itself — research, ML engineering, model development." data-ar="رياضيات، تدريب، معماريات. أنت تصنع الذكاء نفسه — بحث، هندسة ML، تطوير النماذج.">Math, training, architectures. You create the intelligence itself — research, ML engineering, model development.</div>
+    <div class="trk-m"><span data-en="18 months" data-ar="18 شهراً">18 months</span><span data-en="math-heavy" data-ar="رياضيات مكثّفة">math-heavy</span><span data-en="slower payoff" data-ar="عائد أبطأ">slower payoff</span></div>
+  </button>
+  <button class="trk" id="tB" onclick="st('B')">
+    <div class="trk-k" data-en="Track B" data-ar="المسار ب">Track B</div>
+    <div class="trk-t" data-en="Build with AI" data-ar="ابنِ بالذكاء الاصطناعي">Build with AI</div>
+    <div class="trk-d" data-en="Agents, automation, RAG, AI tools. You use existing models to build products and automate real work." data-ar="وكلاء، أتمتة، RAG، أدوات AI. تستخدم النماذج الموجودة لبناء منتجات وأتمتة عمل حقيقي.">Agents, automation, RAG, AI tools. You use existing models to build products and automate real work.</div>
+    <div class="trk-m"><span data-en="9 months" data-ar="9 أشهر">9 months</span><span data-en="code-light" data-ar="كود أخف">code-light</span><span data-en="fast payoff" data-ar="عائد سريع">fast payoff</span></div>
+  </button>
+</div>
+
+<div class="track-body on" id="bodyA">
+<div class="tl">
+
+  <!-- PHASE 1 -->
+  <div class="node" onclick="tn(this)">
+    <div class="dot">01</div>
+    <div class="head">
+      <span class="h-title" data-en="Math &amp; programming foundations" data-ar="أسس الرياضيات والبرمجة">Math &amp; programming foundations</span>
+      <span class="h-meta"><span data-en="3 months" data-ar="3 أشهر">3 months</span><span data-en="no prerequisites" data-ar="بلا متطلبات">no prerequisites</span></span>
+      <span class="chev">›</span>
+    </div>
+    <div class="body">
+      <div class="grid">
+        <div>
+          <div class="col-h" data-en="Math you need" data-ar="الرياضيات المطلوبة">Math you need</div>
+          <div class="li" data-en="Linear algebra: vectors, matrices, dot product, eigenvalues" data-ar="الجبر الخطي: المتجهات، المصفوفات، الضرب النقطي، القيم الذاتية">Linear algebra: vectors, matrices, dot product, eigenvalues</div>
+          <div class="li" data-en="Calculus: derivatives, chain rule, partial derivatives, gradients" data-ar="التفاضل: المشتقات، قاعدة السلسلة، المشتقات الجزئية، التدرجات">Calculus: derivatives, chain rule, partial derivatives, gradients</div>
+          <div class="li" data-en="Probability: distributions, Bayes theorem, expectation, variance" data-ar="الاحتمالات: التوزيعات، نظرية بايز، التوقع، التباين">Probability: distributions, Bayes theorem, expectation, variance</div>
+          <div class="li" data-en="Statistics: hypothesis testing, confidence intervals, sampling" data-ar="الإحصاء: اختبار الفرضيات، فترات الثقة، أخذ العينات">Statistics: hypothesis testing, confidence intervals, sampling</div>
+          <div class="li warn" data-en="Chain rule matters most — backpropagation is just chain rule at scale" data-ar="قاعدة السلسلة هي الأهم — الانتشار العكسي ما هو إلا قاعدة السلسلة على نطاق واسع">Chain rule matters most — backpropagation is just chain rule at scale</div>
+        </div>
+        <div>
+          <div class="col-h" data-en="Programming" data-ar="البرمجة">Programming</div>
+          <div class="li" data-en="Python: functions, classes, comprehensions, decorators" data-ar="بايثون: الدوال، الكلاسات، الـ comprehensions، الـ decorators">Python: functions, classes, comprehensions, decorators</div>
+          <div class="li" data-en="NumPy: array operations, broadcasting, vectorization" data-ar="NumPy: عمليات المصفوفات، البث، التوجيه">NumPy: array operations, broadcasting, vectorization</div>
+          <div class="li" data-en="Git, virtual environments, Jupyter notebooks" data-ar="Git، البيئات الافتراضية، دفاتر Jupyter">Git, virtual environments, Jupyter notebooks</div>
+          <div class="li" data-en="Big-O basics — enough to know why loops kill you" data-ar="أساسيات Big-O — كفاية لتعرف لماذا الحلقات تقتل الأداء">Big-O basics — enough to know why loops kill you</div>
+        </div>
+        <div>
+          <div class="col-h" data-en="Resources" data-ar="المصادر">Resources</div>
+          <a href="https://www.3blue1brown.com/topics/linear-algebra" target="_blank" rel="noopener" class="res">3Blue1Brown — Essence of Linear Algebra<small data-en="Visual intuition, watch before any textbook" data-ar="حدس بصري، شاهده قبل أي كتاب">Visual intuition, watch before any textbook</small></a>
+          <a href="https://www.khanacademy.org/math/multivariable-calculus" target="_blank" rel="noopener" class="res">Khan Academy — Multivariable Calculus<small data-en="Free, with practice problems" data-ar="مجاني، مع تمارين">Free, with practice problems</small></a>
+          <a href="https://mml-book.github.io/" target="_blank" rel="noopener" class="res">Mathematics for Machine Learning<small data-en="Free PDF, the standard reference" data-ar="PDF مجاني، المرجع المعياري">Free PDF, the standard reference</small></a>
+          <a href="https://cs50.harvard.edu/python/" target="_blank" rel="noopener" class="res">CS50P — Python (Harvard)<small data-en="Free certificate" data-ar="شهادة مجانية">Free certificate</small></a>
+        </div>
+      </div>
+      <div class="proj">
+        <div class="proj-h" data-en="Project" data-ar="المشروع">Project</div>
+        <div class="proj-t" data-en="Linear regression from scratch — NumPy only" data-ar="انحدار خطي من الصفر — بـ NumPy فقط">Linear regression from scratch — NumPy only</div>
+        <div class="proj-d" data-en="No scikit-learn. Implement gradient descent yourself, plot the loss curve, and prove it converges. This single project tells you whether your math foundation is real." data-ar="بدون scikit-learn. نفّذ الانحدار التدرجي بنفسك، ارسم منحنى الخسارة، وأثبت أنه يتقارب. هذا المشروع وحده يخبرك إن كان أساسك الرياضي حقيقياً.">No scikit-learn. Implement gradient descent yourself, plot the loss curve, and prove it converges. This single project tells you whether your math foundation is real.</div>
+        <div class="tags"><span class="tag">NumPy</span><span class="tag">Gradient descent</span><span class="tag">Matplotlib</span></div>
+      </div>
+    </div>
+  </div>
+
+  <!-- PHASE 2 -->
+  <div class="node" onclick="tn(this)">
+    <div class="dot">02</div>
+    <div class="head">
+      <span class="h-title" data-en="Data handling &amp; analysis" data-ar="التعامل مع البيانات وتحليلها">Data handling &amp; analysis</span>
+      <span class="h-meta"><span data-en="2 months" data-ar="شهران">2 months</span><span data-en="needs phase 01" data-ar="يتطلب المرحلة 01">needs phase 01</span></span>
+      <span class="chev">›</span>
+    </div>
+    <div class="body">
+      <div class="grid">
+        <div>
+          <div class="col-h" data-en="Core skills" data-ar="المهارات الأساسية">Core skills</div>
+          <div class="li" data-en="Pandas: merging, groupby, pivot, time series" data-ar="Pandas: الدمج، التجميع، الـ pivot، السلاسل الزمنية">Pandas: merging, groupby, pivot, time series</div>
+          <div class="li" data-en="Data cleaning: missing values, outliers, duplicates" data-ar="تنظيف البيانات: القيم الناقصة، الشواذ، التكرارات">Data cleaning: missing values, outliers, duplicates</div>
+          <div class="li" data-en="Feature engineering: scaling, encoding, binning" data-ar="هندسة الخصائص: التحجيم، الترميز، التقسيم">Feature engineering: scaling, encoding, binning</div>
+          <div class="li" data-en="SQL: joins, window functions, aggregations" data-ar="SQL: الربط، دوال النافذة، التجميعات">SQL: joins, window functions, aggregations</div>
+          <div class="li" data-en="Visualization: matplotlib, seaborn, when to use which chart" data-ar="التصوير: matplotlib، seaborn، متى تستخدم كل رسم">Visualization: matplotlib, seaborn, when to use which chart</div>
+        </div>
+        <div>
+          <div class="col-h" data-en="Why this phase matters" data-ar="لماذا هذه المرحلة مهمة">Why this phase matters</div>
+          <div class="li" data-en="80% of real ML work is data preparation, not modeling" data-ar="80% من عمل ML الحقيقي هو تجهيز البيانات، لا النمذجة">80% of real ML work is data preparation, not modeling</div>
+          <div class="li" data-en="Bad data beats good models — garbage in, garbage out" data-ar="البيانات السيئة تهزم النماذج الجيدة — مدخلات فاسدة، مخرجات فاسدة">Bad data beats good models — garbage in, garbage out</div>
+          <div class="li warn" data-en="Data leakage is the #1 silent killer of ML projects" data-ar="تسرّب البيانات هو القاتل الصامت رقم 1 لمشاريع ML">Data leakage is the #1 silent killer of ML projects</div>
+        </div>
+        <div>
+          <div class="col-h" data-en="Resources" data-ar="المصادر">Resources</div>
+          <a href="https://www.kaggle.com/learn/pandas" target="_blank" rel="noopener" class="res">Kaggle Learn — Pandas<small data-en="Free, hands-on, 4 hours" data-ar="مجاني، تطبيقي، 4 ساعات">Free, hands-on, 4 hours</small></a>
+          <a href="https://wesmckinney.com/book/" target="_blank" rel="noopener" class="res">Python for Data Analysis<small data-en="Free online, by the Pandas creator" data-ar="مجاني أونلاين، من مؤلف Pandas">Free online, by the Pandas creator</small></a>
+          <a href="https://sqlbolt.com/" target="_blank" rel="noopener" class="res">SQLBolt<small data-en="Interactive SQL from zero" data-ar="SQL تفاعلي من الصفر">Interactive SQL from zero</small></a>
+          <a href="https://www.kaggle.com/datasets" target="_blank" rel="noopener" class="res">Kaggle Datasets<small data-en="Real messy data to practice on" data-ar="بيانات حقيقية فوضوية للتدريب">Real messy data to practice on</small></a>
+        </div>
+      </div>
+      <div class="proj">
+        <div class="proj-h" data-en="Project" data-ar="المشروع">Project</div>
+        <div class="proj-t" data-en="End-to-end EDA on a messy real dataset" data-ar="تحليل استكشافي كامل على بيانات حقيقية فوضوية">End-to-end EDA on a messy real dataset</div>
+        <div class="proj-d" data-en="Pick a dataset nobody has cleaned. Document every decision: why you dropped this column, why you imputed that way. Write it as a notebook someone else could follow." data-ar="اختر بيانات لم ينظفها أحد. وثّق كل قرار: لماذا حذفت هذا العمود، لماذا عوّضت بهذه الطريقة. اكتبه كدفتر يستطيع غيرك متابعته.">Pick a dataset nobody has cleaned. Document every decision: why you dropped this column, why you imputed that way. Write it as a notebook someone else could follow.</div>
+        <div class="tags"><span class="tag">Pandas</span><span class="tag">Seaborn</span><span class="tag">Jupyter</span></div>
+      </div>
+    </div>
+  </div>
+
+  <!-- PHASE 3 -->
+  <div class="node" onclick="tn(this)">
+    <div class="dot">03</div>
+    <div class="head">
+      <span class="h-title" data-en="Classical machine learning" data-ar="تعلّم الآلة الكلاسيكي">Classical machine learning</span>
+      <span class="h-meta"><span data-en="3 months" data-ar="3 أشهر">3 months</span><span data-en="needs 01 + 02" data-ar="يتطلب 01 + 02">needs 01 + 02</span></span>
+      <span class="chev">›</span>
+    </div>
+    <div class="body">
+      <div class="grid">
+        <div>
+          <div class="col-h" data-en="Algorithms" data-ar="الخوارزميات">Algorithms</div>
+          <div class="li" data-en="Linear &amp; logistic regression, regularization (L1/L2)" data-ar="الانحدار الخطي واللوجستي، التنظيم (L1/L2)">Linear &amp; logistic regression, regularization (L1/L2)</div>
+          <div class="li" data-en="Decision trees, random forests, gradient boosting (XGBoost)" data-ar="أشجار القرار، الغابات العشوائية، التعزيز التدرجي (XGBoost)">Decision trees, random forests, gradient boosting (XGBoost)</div>
+          <div class="li" data-en="SVM, k-NN, Naive Bayes" data-ar="SVM، k-NN، بايز الساذج">SVM, k-NN, Naive Bayes</div>
+          <div class="li" data-en="Clustering: k-means, DBSCAN, hierarchical" data-ar="التجميع: k-means، DBSCAN، الهرمي">Clustering: k-means, DBSCAN, hierarchical</div>
+          <div class="li" data-en="Dimensionality reduction: PCA, t-SNE" data-ar="تقليل الأبعاد: PCA، t-SNE">Dimensionality reduction: PCA, t-SNE</div>
+        </div>
+        <div>
+          <div class="col-h" data-en="Evaluation &amp; rigor" data-ar="التقييم والدقة">Evaluation &amp; rigor</div>
+          <div class="li" data-en="Train/val/test splits, k-fold cross-validation" data-ar="تقسيم التدريب/التحقق/الاختبار، التحقق المتقاطع">Train/val/test splits, k-fold cross-validation</div>
+          <div class="li" data-en="Precision, recall, F1, ROC-AUC — and when each lies" data-ar="الدقة، الاستدعاء، F1، ROC-AUC — ومتى يخدعك كل منها">Precision, recall, F1, ROC-AUC — and when each lies</div>
+          <div class="li" data-en="Bias-variance tradeoff, overfitting diagnosis" data-ar="مقايضة التحيّز والتباين، تشخيص فرط التخصيص">Bias-variance tradeoff, overfitting diagnosis</div>
+          <div class="li" data-en="Hyperparameter tuning: grid search, random search" data-ar="ضبط المعاملات: البحث الشبكي، البحث العشوائي">Hyperparameter tuning: grid search, random search</div>
+          <div class="li warn" data-en="Accuracy on imbalanced data is meaningless — know why" data-ar="الدقة على بيانات غير متوازنة بلا معنى — اعرف لماذا">Accuracy on imbalanced data is meaningless — know why</div>
+        </div>
+        <div>
+          <div class="col-h" data-en="Resources" data-ar="المصادر">Resources</div>
+          <a href="https://www.coursera.org/specializations/machine-learning-introduction" target="_blank" rel="noopener" class="res">Andrew Ng — ML Specialization<small data-en="Free audit + financial aid for certificate" data-ar="مجاني بالمعاينة + مساعدة مالية للشهادة">Free audit + financial aid for certificate</small></a>
+          <a href="https://www.statlearning.com/" target="_blank" rel="noopener" class="res">An Introduction to Statistical Learning<small data-en="Free PDF, the gold standard textbook" data-ar="PDF مجاني، الكتاب المعياري الذهبي">Free PDF, the gold standard textbook</small></a>
+          <a href="https://scikit-learn.org/stable/user_guide.html" target="_blank" rel="noopener" class="res">scikit-learn User Guide<small data-en="Best library docs in ML, read them properly" data-ar="أفضل توثيق مكتبة في ML، اقرأه بجدية">Best library docs in ML, read them properly</small></a>
+          <a href="https://www.kaggle.com/competitions" target="_blank" rel="noopener" class="res">Kaggle Competitions<small data-en="Start with Titanic and House Prices" data-ar="ابدأ بـ Titanic و House Prices">Start with Titanic and House Prices</small></a>
+        </div>
+      </div>
+      <div class="proj">
+        <div class="proj-h" data-en="Project" data-ar="المشروع">Project</div>
+        <div class="proj-t" data-en="Kaggle competition — top 25% without copying notebooks" data-ar="مسابقة Kaggle — أفضل 25% دون نسخ الدفاتر">Kaggle competition — top 25% without copying notebooks</div>
+        <div class="proj-d" data-en="Pick an active competition. Build your own pipeline. Compare at least 4 algorithms with proper cross-validation. Write up what worked and — more importantly — what didn't and why." data-ar="اختر مسابقة نشطة. ابنِ خط أنابيبك الخاص. قارن 4 خوارزميات على الأقل بتحقق متقاطع سليم. اكتب ما نجح — والأهم — ما فشل ولماذا.">Pick an active competition. Build your own pipeline. Compare at least 4 algorithms with proper cross-validation. Write up what worked and — more importantly — what didn't and why.</div>
+        <div class="tags"><span class="tag">scikit-learn</span><span class="tag">XGBoost</span><span class="tag">Cross-validation</span></div>
+      </div>
+    </div>
+  </div>
+
+  <!-- PHASE 4 -->
+  <div class="node" onclick="tn(this)">
+    <div class="dot">04</div>
+    <div class="head">
+      <span class="h-title" data-en="Deep learning" data-ar="التعلّم العميق">Deep learning</span>
+      <span class="h-meta"><span data-en="4 months" data-ar="4 أشهر">4 months</span><span data-en="needs 01–03" data-ar="يتطلب 01–03">needs 01–03</span></span>
+      <span class="chev">›</span>
+    </div>
+    <div class="body">
+      <div class="grid">
+        <div>
+          <div class="col-h" data-en="Fundamentals" data-ar="الأساسيات">Fundamentals</div>
+          <div class="li" data-en="Neural networks: layers, activations, forward pass" data-ar="الشبكات العصبية: الطبقات، دوال التنشيط، التمرير الأمامي">Neural networks: layers, activations, forward pass</div>
+          <div class="li" data-en="Backpropagation — derive it by hand once, seriously" data-ar="الانتشار العكسي — اشتقّه يدوياً مرة واحدة، بجدية">Backpropagation — derive it by hand once, seriously</div>
+          <div class="li" data-en="Optimizers: SGD, Adam, learning rate schedules" data-ar="المُحسِّنات: SGD، Adam، جداول معدل التعلّم">Optimizers: SGD, Adam, learning rate schedules</div>
+          <div class="li" data-en="Regularization: dropout, batch norm, early stopping" data-ar="التنظيم: dropout، batch norm، الإيقاف المبكر">Regularization: dropout, batch norm, early stopping</div>
+          <div class="li" data-en="PyTorch: tensors, autograd, nn.Module, DataLoader" data-ar="PyTorch: التنسورات، autograd، nn.Module، DataLoader">PyTorch: tensors, autograd, nn.Module, DataLoader</div>
+        </div>
+        <div>
+          <div class="col-h" data-en="Architectures" data-ar="المعماريات">Architectures</div>
+          <div class="li" data-en="CNNs: convolution, pooling, ResNet, transfer learning" data-ar="CNNs: الالتفاف، التجميع، ResNet، التعلّم بالنقل">CNNs: convolution, pooling, ResNet, transfer learning</div>
+          <div class="li" data-en="RNNs &amp; LSTMs — know them, but they're mostly legacy now" data-ar="RNNs و LSTMs — اعرفها، لكنها إرث قديم غالباً">RNNs &amp; LSTMs — know them, but they're mostly legacy now</div>
+          <div class="li" data-en="Transformers: attention, positional encoding, encoder/decoder" data-ar="المحوّلات: الانتباه، الترميز الموضعي، المُرمِّز/فاك الترميز">Transformers: attention, positional encoding, encoder/decoder</div>
+          <div class="li" data-en="Fine-tuning pretrained models — the practical default" data-ar="الضبط الدقيق للنماذج المدرّبة — الخيار العملي الافتراضي">Fine-tuning pretrained models — the practical default</div>
+          <div class="li warn" data-en="You will not train a large model from scratch. Nobody does. Fine-tune." data-ar="لن تدرّب نموذجاً كبيراً من الصفر. لا أحد يفعل. اضبط بدقة.">You will not train a large model from scratch. Nobody does. Fine-tune.</div>
+        </div>
+        <div>
+          <div class="col-h" data-en="Resources" data-ar="المصادر">Resources</div>
+          <a href="https://www.deeplearning.ai/courses/deep-learning-specialization/" target="_blank" rel="noopener" class="res">Deep Learning Specialization<small data-en="Andrew Ng, free audit available" data-ar="أندرو نج، معاينة مجانية متاحة">Andrew Ng, free audit available</small></a>
+          <a href="https://course.fast.ai/" target="_blank" rel="noopener" class="res">fast.ai — Practical Deep Learning<small data-en="Completely free, top-down teaching" data-ar="مجاني تماماً، تعليم من الأعلى للأسفل">Completely free, top-down teaching</small></a>
+          <a href="https://www.youtube.com/@AndrejKarpathy" target="_blank" rel="noopener" class="res">Karpathy — Neural Networks: Zero to Hero<small data-en="Build GPT from scratch, line by line" data-ar="ابنِ GPT من الصفر، سطراً بسطر">Build GPT from scratch, line by line</small></a>
+          <a href="https://d2l.ai/" target="_blank" rel="noopener" class="res">Dive into Deep Learning<small data-en="Free interactive book with runnable code" data-ar="كتاب تفاعلي مجاني بكود قابل للتشغيل">Free interactive book with runnable code</small></a>
+        </div>
+      </div>
+      <div class="proj">
+        <div class="proj-h" data-en="Project" data-ar="المشروع">Project</div>
+        <div class="proj-t" data-en="Train a small GPT from scratch in PyTorch" data-ar="درّب GPT صغيراً من الصفر بـ PyTorch">Train a small GPT from scratch in PyTorch</div>
+        <div class="proj-d" data-en="Follow Karpathy's nanoGPT, then modify it — change the architecture, train on your own text corpus, measure how loss responds. Understanding attention by building it beats reading ten papers." data-ar="اتبع nanoGPT من كارباثي، ثم عدّله — غيّر المعمارية، درّبه على نصوصك الخاصة، وقس استجابة الخسارة. فهم الانتباه ببنائه أفضل من قراءة عشر أوراق بحثية.">Follow Karpathy's nanoGPT, then modify it — change the architecture, train on your own text corpus, measure how loss responds. Understanding attention by building it beats reading ten papers.</div>
+        <div class="tags"><span class="tag">PyTorch</span><span class="tag">Transformers</span><span class="tag">CUDA</span></div>
+      </div>
+    </div>
+  </div>
+
+  <!-- PHASE 5 -->
+  <div class="node" onclick="tn(this)">
+    <div class="dot">05</div>
+    <div class="head">
+      <span class="h-title" data-en="Pick a specialization" data-ar="اختر تخصصاً">Pick a specialization</span>
+      <span class="h-meta"><span data-en="4 months" data-ar="4 أشهر">4 months</span><span data-en="needs 01–04" data-ar="يتطلب 01–04">needs 01–04</span></span>
+      <span class="chev">›</span>
+    </div>
+    <div class="body">
+      <div class="grid">
+        <div>
+          <div class="col-h" data-en="NLP / LLMs" data-ar="معالجة اللغة / النماذج اللغوية">NLP / LLMs</div>
+          <div class="li" data-en="Tokenization, embeddings, HuggingFace ecosystem" data-ar="التقطيع، التضمينات، منظومة HuggingFace">Tokenization, embeddings, HuggingFace ecosystem</div>
+          <div class="li" data-en="Fine-tuning: LoRA, QLoRA, PEFT" data-ar="الضبط الدقيق: LoRA، QLoRA، PEFT">Fine-tuning: LoRA, QLoRA, PEFT</div>
+          <div class="li" data-en="RAG, vector databases, evaluation of generations" data-ar="RAG، قواعد البيانات المتجهية، تقييم التوليد">RAG, vector databases, evaluation of generations</div>
+          <div class="li" data-en="Highest job demand right now" data-ar="الأعلى طلباً في سوق العمل حالياً">Highest job demand right now</div>
+        </div>
+        <div>
+          <div class="col-h" data-en="Computer vision" data-ar="الرؤية الحاسوبية">Computer vision</div>
+          <div class="li" data-en="Object detection: YOLO, Faster R-CNN" data-ar="كشف الأجسام: YOLO، Faster R-CNN">Object detection: YOLO, Faster R-CNN</div>
+          <div class="li" data-en="Segmentation: U-Net, SAM" data-ar="التقسيم: U-Net، SAM">Segmentation: U-Net, SAM</div>
+          <div class="li" data-en="Vision transformers, CLIP, diffusion models" data-ar="محوّلات الرؤية، CLIP، نماذج الانتشار">Vision transformers, CLIP, diffusion models</div>
+          <div class="li" data-en="Strong in robotics, medical imaging, manufacturing" data-ar="قوي في الروبوتات، التصوير الطبي، التصنيع">Strong in robotics, medical imaging, manufacturing</div>
+        </div>
+        <div>
+          <div class="col-h" data-en="Other paths" data-ar="مسارات أخرى">Other paths</div>
+          <div class="li" data-en="Reinforcement learning — games, robotics, RLHF" data-ar="التعلّم المعزّز — الألعاب، الروبوتات، RLHF">Reinforcement learning — games, robotics, RLHF</div>
+          <div class="li" data-en="Recommender systems — highest direct business value" data-ar="أنظمة التوصية — الأعلى قيمة تجارية مباشرة">Recommender systems — highest direct business value</div>
+          <div class="li" data-en="Time series &amp; forecasting — finance, supply chain" data-ar="السلاسل الزمنية والتنبؤ — التمويل، سلاسل التوريد">Time series &amp; forecasting — finance, supply chain</div>
+          <div class="li warn" data-en="Pick one and go deep. Breadth here is a trap." data-ar="اختر واحداً وتعمّق. الاتساع هنا فخ.">Pick one and go deep. Breadth here is a trap.</div>
+        </div>
+      </div>
+      <div class="proj">
+        <div class="proj-h" data-en="Project" data-ar="المشروع">Project</div>
+        <div class="proj-t" data-en="Reproduce a research paper in your chosen area" data-ar="أعد إنتاج ورقة بحثية في مجالك المختار">Reproduce a research paper in your chosen area</div>
+        <div class="proj-d" data-en="Pick a paper from the last two years with no public implementation. Reproduce its results. This is the single most respected thing on an ML portfolio — it proves you can read papers and write code that works." data-ar="اختر ورقة من آخر سنتين بلا تنفيذ عام. أعد إنتاج نتائجها. هذا أكثر شيء يُحترم في معرض أعمال ML — يثبت أنك تقرأ الأوراق وتكتب كوداً يعمل.">Pick a paper from the last two years with no public implementation. Reproduce its results. This is the single most respected thing on an ML portfolio — it proves you can read papers and write code that works.</div>
+        <div class="tags"><span class="tag">PyTorch</span><span class="tag">Papers with Code</span><span class="tag">W&amp;B</span></div>
+      </div>
+    </div>
+  </div>
+
+  <!-- PHASE 6 -->
+  <div class="node" onclick="tn(this)">
+    <div class="dot">06</div>
+    <div class="head">
+      <span class="h-title" data-en="Production &amp; MLOps" data-ar="الإنتاج و MLOps">Production &amp; MLOps</span>
+      <span class="h-meta"><span data-en="3 months" data-ar="3 أشهر">3 months</span><span data-en="what gets you hired" data-ar="ما يوظّفك فعلاً">what gets you hired</span></span>
+      <span class="chev">›</span>
+    </div>
+    <div class="body">
+      <div class="grid">
+        <div>
+          <div class="col-h" data-en="Deployment" data-ar="النشر">Deployment</div>
+          <div class="li" data-en="FastAPI: serve a model behind an HTTP endpoint" data-ar="FastAPI: قدّم نموذجاً خلف نقطة HTTP">FastAPI: serve a model behind an HTTP endpoint</div>
+          <div class="li" data-en="Docker: containerize training and inference" data-ar="Docker: احزم التدريب والاستدلال في حاويات">Docker: containerize training and inference</div>
+          <div class="li" data-en="Model optimization: quantization, ONNX, batching" data-ar="تحسين النموذج: التكميم، ONNX، التجميع">Model optimization: quantization, ONNX, batching</div>
+          <div class="li" data-en="Cloud basics: one of AWS SageMaker / GCP Vertex" data-ar="أساسيات السحابة: أحد AWS SageMaker / GCP Vertex">Cloud basics: one of AWS SageMaker / GCP Vertex</div>
+        </div>
+        <div>
+          <div class="col-h" data-en="Operations" data-ar="التشغيل">Operations</div>
+          <div class="li" data-en="Experiment tracking: MLflow or Weights &amp; Biases" data-ar="تتبّع التجارب: MLflow أو Weights &amp; Biases">Experiment tracking: MLflow or Weights &amp; Biases</div>
+          <div class="li" data-en="Data &amp; model versioning: DVC, model registry" data-ar="إصدارات البيانات والنماذج: DVC، سجل النماذج">Data &amp; model versioning: DVC, model registry</div>
+          <div class="li" data-en="Monitoring: drift detection, performance decay" data-ar="المراقبة: كشف الانحراف، تدهور الأداء">Monitoring: drift detection, performance decay</div>
+          <div class="li" data-en="CI/CD for ML, automated retraining pipelines" data-ar="CI/CD لـ ML، خطوط إعادة التدريب الآلية">CI/CD for ML, automated retraining pipelines</div>
+          <div class="li warn" data-en="Most ML models never reach production. This phase is why you'd be different." data-ar="معظم نماذج ML لا تصل للإنتاج أبداً. هذه المرحلة هي ما يجعلك مختلفاً.">Most ML models never reach production. This phase is why you'd be different.</div>
+        </div>
+        <div>
+          <div class="col-h" data-en="Resources" data-ar="المصادر">Resources</div>
+          <a href="https://madewithml.com/" target="_blank" rel="noopener" class="res">Made With ML<small data-en="Free, the best MLOps course available" data-ar="مجاني، أفضل كورس MLOps متاح">Free, the best MLOps course available</small></a>
+          <a href="https://fullstackdeeplearning.com/" target="_blank" rel="noopener" class="res">Full Stack Deep Learning<small data-en="Free lectures on production ML" data-ar="محاضرات مجانية عن ML في الإنتاج">Free lectures on production ML</small></a>
+          <a href="https://huggingface.co/learn" target="_blank" rel="noopener" class="res">HuggingFace Courses<small data-en="Free, with certificates" data-ar="مجانية، مع شهادات">Free, with certificates</small></a>
+          <a href="https://www.docker.com/get-started/" target="_blank" rel="noopener" class="res">Docker — Get Started<small data-en="Non-negotiable skill for ML roles" data-ar="مهارة غير قابلة للتفاوض لوظائف ML">Non-negotiable skill for ML roles</small></a>
+        </div>
+      </div>
+      <div class="proj">
+        <div class="proj-h" data-en="Capstone" data-ar="المشروع الختامي">Capstone</div>
+        <div class="proj-t" data-en="Ship a model people can actually use" data-ar="انشر نموذجاً يستطيع الناس استخدامه فعلاً">Ship a model people can actually use</div>
+        <div class="proj-d" data-en="Full pipeline: data ingestion → training → API → deployed and monitored. Public URL, public repo, README with architecture diagram. This is the project that gets interviews." data-ar="خط كامل: استيعاب البيانات ← التدريب ← API ← منشور ومراقَب. رابط عام، مستودع عام، README برسم معماري. هذا المشروع هو ما يجلب المقابلات.">Full pipeline: data ingestion → training → API → deployed and monitored. Public URL, public repo, README with architecture diagram. This is the project that gets interviews.</div>
+        <div class="tags"><span class="tag">FastAPI</span><span class="tag">Docker</span><span class="tag">MLflow</span><span class="tag">Cloud</span></div>
+      </div>
+    </div>
+  </div>
+
+</div>
+</div>
+
+<div class="track-body" id="bodyB">
+<div class="tl">
+
+  <div class="node open" onclick="tn(this)">
+    <div class="dot">01</div>
+    <div class="head">
+      <span class="h-title" data-en="Prompting &amp; API foundations" data-ar="أسس الـ Prompting والـ APIs">Prompting &amp; API foundations</span>
+      <span class="h-meta"><span data-en="1 month" data-ar="شهر واحد">1 month</span><span data-en="basic Python helps" data-ar="بايثون أساسي يساعد">basic Python helps</span></span>
+      <span class="chev">›</span>
+    </div>
+    <div class="body">
+      <div class="grid">
+        <div>
+          <div class="col-h" data-en="Prompting that actually works" data-ar="Prompting فعّال حقاً">Prompting that actually works</div>
+          <div class="li" data-en="Structure: role, context, task, constraints, output format" data-ar="البنية: الدور، السياق، المهمة، القيود، صيغة المخرجات">Structure: role, context, task, constraints, output format</div>
+          <div class="li" data-en="Few-shot examples — usually beats longer instructions" data-ar="أمثلة few-shot — عادة تتفوّق على التعليمات الطويلة">Few-shot examples — usually beats longer instructions</div>
+          <div class="li" data-en="Chain of thought, step-by-step decomposition" data-ar="سلسلة التفكير، التفكيك خطوة بخطوة">Chain of thought, step-by-step decomposition</div>
+          <div class="li" data-en="Structured output: JSON schemas, XML tags" data-ar="مخرجات منظّمة: JSON schemas، وسوم XML">Structured output: JSON schemas, XML tags</div>
+          <div class="li warn" data-en="Prompt engineering is real but oversold — it is 10% of the job" data-ar="هندسة الـ Prompt حقيقية لكنها مبالغ فيها — تمثل 10% من العمل">Prompt engineering is real but oversold — it is 10% of the job</div>
+        </div>
+        <div>
+          <div class="col-h" data-en="API mechanics" data-ar="آليات الـ API">API mechanics</div>
+          <div class="li" data-en="REST basics, authentication, API keys and secrets" data-ar="أساسيات REST، المصادقة، مفاتيح API والأسرار">REST basics, authentication, API keys and secrets</div>
+          <div class="li" data-en="Tokens, context windows, and what they cost you" data-ar="التوكنات، نوافذ السياق، وتكلفتها عليك">Tokens, context windows, and what they cost you</div>
+          <div class="li" data-en="Temperature, top-p, max tokens — when to change them" data-ar="Temperature، top-p، max tokens — متى تغيّرها">Temperature, top-p, max tokens — when to change them</div>
+          <div class="li" data-en="Streaming responses, error handling, rate limits" data-ar="بث الاستجابات، معالجة الأخطاء، حدود المعدّل">Streaming responses, error handling, rate limits</div>
+          <div class="li" data-en="Python: requests, async basics, environment variables" data-ar="بايثون: requests، أساسيات async، متغيرات البيئة">Python: requests, async basics, environment variables</div>
+        </div>
+        <div>
+          <div class="col-h" data-en="Resources" data-ar="المصادر">Resources</div>
+          <a href="https://docs.claude.com/en/docs/build-with-claude/prompt-engineering/overview" target="_blank" rel="noopener" class="res">Anthropic — Prompt Engineering Guide<small data-en="The most practical guide available" data-ar="أكثر دليل عملي متاح">The most practical guide available</small></a>
+          <a href="https://www.promptingguide.ai/" target="_blank" rel="noopener" class="res">Prompt Engineering Guide<small data-en="Free, covers every technique with papers" data-ar="مجاني، يغطي كل تقنية مع الأوراق البحثية">Free, covers every technique with papers</small></a>
+          <a href="https://platform.openai.com/docs/quickstart" target="_blank" rel="noopener" class="res">OpenAI API Quickstart<small data-en="First API call in 10 minutes" data-ar="أول استدعاء API في 10 دقائق">First API call in 10 minutes</small></a>
+          <a href="https://docs.claude.com/en/docs/get-started" target="_blank" rel="noopener" class="res">Claude API Docs<small data-en="Tool use and structured output examples" data-ar="أمثلة استخدام الأدوات والمخرجات المنظّمة">Tool use and structured output examples</small></a>
+        </div>
+      </div>
+      <div class="proj">
+        <div class="proj-h" data-en="Project" data-ar="المشروع">Project</div>
+        <div class="proj-t" data-en="CLI tool that solves one annoying task in your life" data-ar="أداة سطر أوامر تحل مهمة مزعجة في حياتك">CLI tool that solves one annoying task in your life</div>
+        <div class="proj-d" data-en="Summarize your unread articles, rename messy files by content, draft replies to a specific kind of email. Small scope, real usage, runs from your terminal." data-ar="لخّص مقالاتك غير المقروءة، أعد تسمية ملفات فوضوية حسب محتواها، اكتب مسودات ردود لنوع معيّن من الإيميلات. نطاق صغير، استخدام حقيقي، يعمل من الطرفية.">Summarize your unread articles, rename messy files by content, draft replies to a specific kind of email. Small scope, real usage, runs from your terminal.</div>
+        <div class="tags"><span class="tag">Python</span><span class="tag">LLM API</span><span class="tag">CLI</span></div>
+      </div>
+    </div>
+  </div>
+
+  <div class="node" onclick="tn(this)">
+    <div class="dot">02</div>
+    <div class="head">
+      <span class="h-title" data-en="The AI tools landscape" data-ar="خريطة أدوات الذكاء الاصطناعي">The AI tools landscape</span>
+      <span class="h-meta"><span data-en="2 weeks" data-ar="أسبوعان">2 weeks</span><span data-en="know what exists" data-ar="اعرف ما هو موجود">know what exists</span></span>
+      <span class="chev">›</span>
+    </div>
+    <div class="body">
+      <div class="grid">
+        <div>
+          <div class="col-h" data-en="By capability" data-ar="حسب القدرة">By capability</div>
+          <div class="li" data-en="Text &amp; reasoning: Claude, GPT, Gemini, open models (Llama, Qwen)" data-ar="النص والاستدلال: Claude، GPT، Gemini، النماذج المفتوحة (Llama، Qwen)">Text &amp; reasoning: Claude, GPT, Gemini, open models (Llama, Qwen)</div>
+          <div class="li" data-en="Code: Claude Code, Cursor, Copilot, Windsurf" data-ar="الكود: Claude Code، Cursor، Copilot، Windsurf">Code: Claude Code, Cursor, Copilot, Windsurf</div>
+          <div class="li" data-en="Image: Midjourney, Flux, Stable Diffusion, Ideogram" data-ar="الصور: Midjourney، Flux، Stable Diffusion، Ideogram">Image: Midjourney, Flux, Stable Diffusion, Ideogram</div>
+          <div class="li" data-en="Video: Runway, Kling, Veo, Sora" data-ar="الفيديو: Runway، Kling، Veo، Sora">Video: Runway, Kling, Veo, Sora</div>
+          <div class="li" data-en="Voice: ElevenLabs, Whisper for transcription" data-ar="الصوت: ElevenLabs، Whisper للتفريغ">Voice: ElevenLabs, Whisper for transcription</div>
+        </div>
+        <div>
+          <div class="col-h" data-en="How to choose" data-ar="كيف تختار">How to choose</div>
+          <div class="li" data-en="Open vs closed: cost, privacy, control vs raw capability" data-ar="مفتوح مقابل مغلق: التكلفة، الخصوصية، التحكم مقابل القدرة الخام">Open vs closed: cost, privacy, control vs raw capability</div>
+          <div class="li" data-en="Small models are often enough — do not default to the largest" data-ar="النماذج الصغيرة كافية غالباً — لا تلجأ للأكبر افتراضياً">Small models are often enough — do not default to the largest</div>
+          <div class="li" data-en="Run locally: Ollama, LM Studio for private or offline work" data-ar="التشغيل محلياً: Ollama، LM Studio للعمل الخاص أو دون إنترنت">Run locally: Ollama, LM Studio for private or offline work</div>
+          <div class="li" data-en="Benchmark on YOUR task, not on public leaderboards" data-ar="قِس على مهمتك أنت، لا على لوحات الصدارة العامة">Benchmark on YOUR task, not on public leaderboards</div>
+          <div class="li warn" data-en="This landscape changes monthly. Learn the categories, not the brand names." data-ar="هذه الخريطة تتغيّر شهرياً. تعلّم الفئات، لا أسماء العلامات.">This landscape changes monthly. Learn the categories, not the brand names.</div>
+        </div>
+        <div>
+          <div class="col-h" data-en="Where to track" data-ar="أين تتابع">Where to track</div>
+          <a href="https://lmarena.ai/" target="_blank" rel="noopener" class="res">LMArena<small data-en="Blind human comparisons of models" data-ar="مقارنات بشرية عمياء بين النماذج">Blind human comparisons of models</small></a>
+          <a href="https://huggingface.co/models" target="_blank" rel="noopener" class="res">HuggingFace Models<small data-en="Every open model, filterable by task" data-ar="كل النماذج المفتوحة، قابلة للتصفية حسب المهمة">Every open model, filterable by task</small></a>
+          <a href="https://ollama.com/" target="_blank" rel="noopener" class="res">Ollama<small data-en="Run models locally in one command" data-ar="شغّل النماذج محلياً بأمر واحد">Run models locally in one command</small></a>
+          <a href="https://openrouter.ai/" target="_blank" rel="noopener" class="res">OpenRouter<small data-en="One API key for every model — great for testing" data-ar="مفتاح API واحد لكل النماذج — ممتاز للاختبار">One API key for every model — great for testing</small></a>
+        </div>
+      </div>
+      <div class="proj">
+        <div class="proj-h" data-en="Project" data-ar="المشروع">Project</div>
+        <div class="proj-t" data-en="Run your own benchmark across 5 models" data-ar="اصنع مقياسك الخاص عبر 5 نماذج">Run your own benchmark across 5 models</div>
+        <div class="proj-d" data-en="Write 20 prompts from a task you actually care about. Run them through five models including one local. Score the outputs yourself. You will learn more about model selection than any leaderboard teaches." data-ar="اكتب 20 prompt من مهمة تهمّك فعلاً. مرّرها على خمسة نماذج بينها واحد محلي. قيّم المخرجات بنفسك. ستتعلّم عن اختيار النماذج أكثر مما تعلّمه أي لوحة صدارة.">Write 20 prompts from a task you actually care about. Run them through five models including one local. Score the outputs yourself. You will learn more about model selection than any leaderboard teaches.</div>
+        <div class="tags"><span class="tag">OpenRouter</span><span class="tag">Ollama</span><span class="tag">Evaluation</span></div>
+      </div>
+    </div>
+  </div>
+
+  <div class="node" onclick="tn(this)">
+    <div class="dot">03</div>
+    <div class="head">
+      <span class="h-title" data-en="Automation &amp; workflows" data-ar="الأتمتة وسير العمل">Automation &amp; workflows</span>
+      <span class="h-meta"><span data-en="1 month" data-ar="شهر واحد">1 month</span><span data-en="fastest real value" data-ar="أسرع قيمة حقيقية">fastest real value</span></span>
+      <span class="chev">›</span>
+    </div>
+    <div class="body">
+      <div class="grid">
+        <div>
+          <div class="col-h" data-en="No-code platforms" data-ar="منصات بلا كود">No-code platforms</div>
+          <div class="li" data-en="n8n — open source, self-hostable, most powerful of the three" data-ar="n8n — مفتوح المصدر، قابل للاستضافة الذاتية، الأقوى بين الثلاثة">n8n — open source, self-hostable, most powerful of the three</div>
+          <div class="li" data-en="Make (Integromat) — visual, good for complex branching" data-ar="Make (Integromat) — بصري، جيد للتفرّعات المعقّدة">Make (Integromat) — visual, good for complex branching</div>
+          <div class="li" data-en="Zapier — simplest, most integrations, most expensive" data-ar="Zapier — الأبسط، أكثر تكاملات، الأغلى">Zapier — simplest, most integrations, most expensive</div>
+          <div class="li" data-en="Core concepts: triggers, actions, filters, error branches" data-ar="المفاهيم الأساسية: المشغّلات، الإجراءات، المرشّحات، فروع الأخطاء">Core concepts: triggers, actions, filters, error branches</div>
+        </div>
+        <div>
+          <div class="col-h" data-en="What to automate first" data-ar="ما تؤتمته أولاً">What to automate first</div>
+          <div class="li" data-en="Content pipelines: draft → review → schedule → publish" data-ar="خطوط المحتوى: مسودة ← مراجعة ← جدولة ← نشر">Content pipelines: draft → review → schedule → publish</div>
+          <div class="li" data-en="Inbox triage: classify, summarize, draft replies" data-ar="فرز البريد: تصنيف، تلخيص، مسودات ردود">Inbox triage: classify, summarize, draft replies</div>
+          <div class="li" data-en="Data flows: scrape → clean → enrich with AI → store" data-ar="تدفّق البيانات: استخراج ← تنظيف ← إثراء بالـ AI ← تخزين">Data flows: scrape → clean → enrich with AI → store</div>
+          <div class="li" data-en="Monitoring: watch a source, alert when something matters" data-ar="المراقبة: راقب مصدراً، نبّه عند حدوث ما يهم">Monitoring: watch a source, alert when something matters</div>
+          <div class="li warn" data-en="Automate a process you already do manually — never automate a guess" data-ar="أتمِت عملية تقوم بها يدوياً فعلاً — لا تؤتمت تخميناً أبداً">Automate a process you already do manually — never automate a guess</div>
+        </div>
+        <div>
+          <div class="col-h" data-en="Resources" data-ar="المصادر">Resources</div>
+          <a href="https://n8n.io/" target="_blank" rel="noopener" class="res">n8n<small data-en="Free self-hosted, huge template library" data-ar="مجاني بالاستضافة الذاتية، مكتبة قوالب ضخمة">Free self-hosted, huge template library</small></a>
+          <a href="https://docs.n8n.io/courses/" target="_blank" rel="noopener" class="res">n8n Courses<small data-en="Official free beginner and advanced courses" data-ar="كورسات رسمية مجانية للمبتدئ والمتقدم">Official free beginner and advanced courses</small></a>
+          <a href="https://www.make.com/en/help/tutorials" target="_blank" rel="noopener" class="res">Make Tutorials<small data-en="Free scenario walkthroughs" data-ar="شروحات سيناريوهات مجانية">Free scenario walkthroughs</small></a>
+          <a href="https://zapier.com/blog/" target="_blank" rel="noopener" class="res">Zapier Blog<small data-en="Best writing on automation thinking" data-ar="أفضل كتابة عن التفكير الأتمتي">Best writing on automation thinking</small></a>
+        </div>
+      </div>
+      <div class="proj">
+        <div class="proj-h" data-en="Project" data-ar="المشروع">Project</div>
+        <div class="proj-t" data-en="Automate one workflow that saves you 3+ hours a week" data-ar="أتمِت سير عمل يوفّر لك 3 ساعات أسبوعياً أو أكثر">Automate one workflow that saves you 3+ hours a week</div>
+        <div class="proj-d" data-en="Measure the time before and after. Add error handling and a notification when it fails. A workflow that breaks silently is worse than no workflow." data-ar="قِس الوقت قبل وبعد. أضف معالجة أخطاء وتنبيهاً عند الفشل. سير عمل ينهار بصمت أسوأ من عدم وجوده.">Measure the time before and after. Add error handling and a notification when it fails. A workflow that breaks silently is worse than no workflow.</div>
+        <div class="tags"><span class="tag">n8n</span><span class="tag">Webhooks</span><span class="tag">Cron</span></div>
+      </div>
+    </div>
+  </div>
+
+  <div class="node" onclick="tn(this)">
+    <div class="dot">04</div>
+    <div class="head">
+      <span class="h-title" data-en="RAG &amp; knowledge systems" data-ar="RAG وأنظمة المعرفة">RAG &amp; knowledge systems</span>
+      <span class="h-meta"><span data-en="2 months" data-ar="شهران">2 months</span><span data-en="needs 01" data-ar="يتطلب 01">needs 01</span></span>
+      <span class="chev">›</span>
+    </div>
+    <div class="body">
+      <div class="grid">
+        <div>
+          <div class="col-h" data-en="The pipeline" data-ar="خط الأنابيب">The pipeline</div>
+          <div class="li" data-en="Chunking: size, overlap, semantic vs fixed splitting" data-ar="التقطيع: الحجم، التداخل، التقسيم الدلالي مقابل الثابت">Chunking: size, overlap, semantic vs fixed splitting</div>
+          <div class="li" data-en="Embeddings: what they are, choosing a model, multilingual" data-ar="التضمينات: ما هي، اختيار النموذج، متعدد اللغات">Embeddings: what they are, choosing a model, multilingual</div>
+          <div class="li" data-en="Vector DBs: Chroma, Qdrant, pgvector, Pinecone" data-ar="قواعد البيانات المتجهية: Chroma، Qdrant، pgvector، Pinecone">Vector DBs: Chroma, Qdrant, pgvector, Pinecone</div>
+          <div class="li" data-en="Retrieval: similarity search, hybrid search, reranking" data-ar="الاسترجاع: بحث التشابه، البحث الهجين، إعادة الترتيب">Retrieval: similarity search, hybrid search, reranking</div>
+          <div class="li" data-en="Context assembly: how much to inject, citation formatting" data-ar="تجميع السياق: كم تحقن، تنسيق الاستشهادات">Context assembly: how much to inject, citation formatting</div>
+        </div>
+        <div>
+          <div class="col-h" data-en="Making it actually work" data-ar="جعلها تعمل فعلاً">Making it actually work</div>
+          <div class="li" data-en="Evaluation: retrieval precision, answer faithfulness" data-ar="التقييم: دقة الاسترجاع، أمانة الإجابة">Evaluation: retrieval precision, answer faithfulness</div>
+          <div class="li" data-en="Hybrid search (keyword + vector) beats pure vector almost always" data-ar="البحث الهجين (كلمات + متجهات) يتفوّق على المتجهات وحدها دائماً تقريباً">Hybrid search (keyword + vector) beats pure vector almost always</div>
+          <div class="li" data-en="Handling tables, PDFs, images inside documents" data-ar="التعامل مع الجداول وملفات PDF والصور داخل المستندات">Handling tables, PDFs, images inside documents</div>
+          <div class="li warn" data-en="Bad chunking ruins good models. Most RAG failures are retrieval failures." data-ar="التقطيع السيئ يفسد النماذج الجيدة. معظم فشل RAG هو فشل استرجاع.">Bad chunking ruins good models. Most RAG failures are retrieval failures.</div>
+        </div>
+        <div>
+          <div class="col-h" data-en="Resources" data-ar="المصادر">Resources</div>
+          <a href="https://python.langchain.com/docs/tutorials/rag/" target="_blank" rel="noopener" class="res">LangChain RAG Tutorial<small data-en="Free, end to end with code" data-ar="مجاني، من البداية للنهاية بالكود">Free, end to end with code</small></a>
+          <a href="https://docs.llamaindex.ai/" target="_blank" rel="noopener" class="res">LlamaIndex Docs<small data-en="Purpose-built for RAG, deeper than LangChain here" data-ar="مبني خصيصاً لـ RAG، أعمق من LangChain هنا">Purpose-built for RAG, deeper than LangChain here</small></a>
+          <a href="https://huggingface.co/spaces/mteb/leaderboard" target="_blank" rel="noopener" class="res">MTEB Leaderboard<small data-en="Compare embedding models, including Arabic" data-ar="قارن نماذج التضمين، بما فيها العربية">Compare embedding models, including Arabic</small></a>
+          <a href="https://docs.trychroma.com/" target="_blank" rel="noopener" class="res">Chroma<small data-en="Easiest vector DB to start with" data-ar="أسهل قاعدة بيانات متجهية للبداية">Easiest vector DB to start with</small></a>
+        </div>
+      </div>
+      <div class="proj">
+        <div class="proj-h" data-en="Project" data-ar="المشروع">Project</div>
+        <div class="proj-t" data-en="Q&amp;A system over a document set nobody has indexed" data-ar="نظام أسئلة وأجوبة على مجموعة مستندات لم يفهرسها أحد">Q&amp;A system over a document set nobody has indexed</div>
+        <div class="proj-d" data-en="Your university course material, a government regulation set, Arabic technical docs. Build an eval set of 30 questions with known answers and measure retrieval accuracy — not vibes." data-ar="مواد مقرراتك الجامعية، مجموعة أنظمة حكومية، وثائق تقنية عربية. ابنِ مجموعة تقييم من 30 سؤالاً بإجابات معروفة وقس دقة الاسترجاع — لا الانطباعات.">Your university course material, a government regulation set, Arabic technical docs. Build an eval set of 30 questions with known answers and measure retrieval accuracy — not vibes.</div>
+        <div class="tags"><span class="tag">Chroma</span><span class="tag">Embeddings</span><span class="tag">Reranking</span></div>
+      </div>
+    </div>
+  </div>
+
+  <div class="node" onclick="tn(this)">
+    <div class="dot">05</div>
+    <div class="head">
+      <span class="h-title" data-en="Building AI agents" data-ar="بناء وكلاء الذكاء الاصطناعي">Building AI agents</span>
+      <span class="h-meta"><span data-en="3 months" data-ar="3 أشهر">3 months</span><span data-en="needs 01 + 04" data-ar="يتطلب 01 + 04">needs 01 + 04</span></span>
+      <span class="chev">›</span>
+    </div>
+    <div class="body">
+      <div class="grid">
+        <div>
+          <div class="col-h" data-en="What makes it an agent" data-ar="ما الذي يجعله وكيلاً">What makes it an agent</div>
+          <div class="li" data-en="Tool use: giving a model functions it can call" data-ar="استخدام الأدوات: منح النموذج دوالاً يستطيع استدعاءها">Tool use: giving a model functions it can call</div>
+          <div class="li" data-en="The loop: think → act → observe → repeat until done" data-ar="الحلقة: فكّر ← نفّذ ← لاحظ ← كرّر حتى الإنجاز">The loop: think → act → observe → repeat until done</div>
+          <div class="li" data-en="Memory: short-term context vs long-term storage" data-ar="الذاكرة: السياق قصير المدى مقابل التخزين طويل المدى">Memory: short-term context vs long-term storage</div>
+          <div class="li" data-en="Planning: task decomposition, subgoals, replanning on failure" data-ar="التخطيط: تفكيك المهام، الأهداف الفرعية، إعادة التخطيط عند الفشل">Planning: task decomposition, subgoals, replanning on failure</div>
+          <div class="li" data-en="MCP (Model Context Protocol) — the emerging standard for tools" data-ar="MCP (بروتوكول سياق النموذج) — المعيار الناشئ للأدوات">MCP (Model Context Protocol) — the emerging standard for tools</div>
+        </div>
+        <div>
+          <div class="col-h" data-en="Frameworks" data-ar="أطر العمل">Frameworks</div>
+          <div class="li" data-en="LangGraph — explicit state machines, best for control" data-ar="LangGraph — آلات حالة صريحة، الأفضل للتحكم">LangGraph — explicit state machines, best for control</div>
+          <div class="li" data-en="CrewAI — role-based teams, fastest to prototype" data-ar="CrewAI — فرق قائمة على الأدوار، الأسرع للنمذجة">CrewAI — role-based teams, fastest to prototype</div>
+          <div class="li" data-en="Agent SDKs from Anthropic and OpenAI — closest to the metal" data-ar="حزم SDK للوكلاء من Anthropic و OpenAI — الأقرب للأساس">Agent SDKs from Anthropic and OpenAI — closest to the metal</div>
+          <div class="li" data-en="Write one from scratch first — frameworks hide what matters" data-ar="اكتب واحداً من الصفر أولاً — أطر العمل تخفي ما يهم">Write one from scratch first — frameworks hide what matters</div>
+          <div class="li warn" data-en="Most tasks do not need an agent. A single prompt with tools is simpler and more reliable." data-ar="معظم المهام لا تحتاج وكيلاً. Prompt واحد مع أدوات أبسط وأكثر موثوقية.">Most tasks do not need an agent. A single prompt with tools is simpler and more reliable.</div>
+        </div>
+        <div>
+          <div class="col-h" data-en="Resources" data-ar="المصادر">Resources</div>
+          <a href="https://www.anthropic.com/engineering/building-effective-agents" target="_blank" rel="noopener" class="res">Building Effective Agents<small data-en="Anthropic — when to use agents and when not to" data-ar="Anthropic — متى تستخدم الوكلاء ومتى لا">Anthropic — when to use agents and when not to</small></a>
+          <a href="https://modelcontextprotocol.io/" target="_blank" rel="noopener" class="res">Model Context Protocol<small data-en="Open standard for connecting tools to models" data-ar="معيار مفتوح لربط الأدوات بالنماذج">Open standard for connecting tools to models</small></a>
+          <a href="https://langchain-ai.github.io/langgraph/" target="_blank" rel="noopener" class="res">LangGraph Docs<small data-en="Free tutorials on stateful agent design" data-ar="دروس مجانية عن تصميم الوكلاء ذوي الحالة">Free tutorials on stateful agent design</small></a>
+          <a href="https://huggingface.co/learn/agents-course/unit0/introduction" target="_blank" rel="noopener" class="res">HuggingFace Agents Course<small data-en="Free, with a certificate" data-ar="مجاني، مع شهادة">Free, with a certificate</small></a>
+        </div>
+      </div>
+      <div class="proj">
+        <div class="proj-h" data-en="Project" data-ar="المشروع">Project</div>
+        <div class="proj-t" data-en="Write an agent loop from scratch — no framework" data-ar="اكتب حلقة وكيل من الصفر — بلا إطار عمل">Write an agent loop from scratch — no framework</div>
+        <div class="proj-d" data-en="Under 200 lines: a model, 3 tools it can call, a loop, and a stop condition. Then rebuild the same thing in LangGraph and compare. You will finally understand what the framework was doing." data-ar="أقل من 200 سطر: نموذج، 3 أدوات يستطيع استدعاءها، حلقة، وشرط توقّف. ثم أعد بناء نفس الشيء في LangGraph وقارن. عندها ستفهم أخيراً ما كان يفعله الإطار.">Under 200 lines: a model, 3 tools it can call, a loop, and a stop condition. Then rebuild the same thing in LangGraph and compare. You will finally understand what the framework was doing.</div>
+        <div class="tags"><span class="tag">Tool use</span><span class="tag">LangGraph</span><span class="tag">MCP</span></div>
+      </div>
+    </div>
+  </div>
+
+  <div class="node" onclick="tn(this)">
+    <div class="dot">06</div>
+    <div class="head">
+      <span class="h-title" data-en="Shipping AI products" data-ar="نشر منتجات الذكاء الاصطناعي">Shipping AI products</span>
+      <span class="h-meta"><span data-en="2 months" data-ar="شهران">2 months</span><span data-en="what separates hobby from work" data-ar="ما يفصل الهواية عن العمل">what separates hobby from work</span></span>
+      <span class="chev">›</span>
+    </div>
+    <div class="body">
+      <div class="grid">
+        <div>
+          <div class="col-h" data-en="Reliability" data-ar="الموثوقية">Reliability</div>
+          <div class="li" data-en="Evals: build a test set before you build the feature" data-ar="التقييمات: ابنِ مجموعة اختبار قبل بناء الميزة">Evals: build a test set before you build the feature</div>
+          <div class="li" data-en="Guardrails: input validation, output filtering, refusals" data-ar="الحواجز: التحقق من المدخلات، تصفية المخرجات، الرفض">Guardrails: input validation, output filtering, refusals</div>
+          <div class="li" data-en="Fallbacks: what happens when the model fails or times out" data-ar="البدائل: ماذا يحدث عند فشل النموذج أو انتهاء المهلة">Fallbacks: what happens when the model fails or times out</div>
+          <div class="li" data-en="Prompt injection — assume hostile input, especially with tools" data-ar="حقن الـ Prompt — افترض مدخلات عدائية، خاصة مع الأدوات">Prompt injection — assume hostile input, especially with tools</div>
+          <div class="li" data-en="Human in the loop for anything irreversible" data-ar="إنسان في الحلقة لأي شيء لا رجعة فيه">Human in the loop for anything irreversible</div>
+        </div>
+        <div>
+          <div class="col-h" data-en="Economics &amp; ops" data-ar="الاقتصاديات والتشغيل">Economics &amp; ops</div>
+          <div class="li" data-en="Cost per request — model it before launch, not after the bill" data-ar="التكلفة لكل طلب — احسبها قبل الإطلاق، لا بعد الفاتورة">Cost per request — model it before launch, not after the bill</div>
+          <div class="li" data-en="Caching, prompt compression, routing to smaller models" data-ar="التخزين المؤقت، ضغط الـ Prompt، التوجيه لنماذج أصغر">Caching, prompt compression, routing to smaller models</div>
+          <div class="li" data-en="Latency: streaming, parallel calls, perceived speed" data-ar="زمن الاستجابة: البث، الاستدعاءات المتوازية، السرعة المُدرَكة">Latency: streaming, parallel calls, perceived speed</div>
+          <div class="li" data-en="Observability: LangSmith, Langfuse, or your own logging" data-ar="المراقبة: LangSmith، Langfuse، أو تسجيلك الخاص">Observability: LangSmith, Langfuse, or your own logging</div>
+          <div class="li warn" data-en="A demo that works 8 times out of 10 is a product that fails 20% of the time" data-ar="عرض ينجح 8 مرات من 10 هو منتج يفشل 20% من الوقت">A demo that works 8 times out of 10 is a product that fails 20% of the time</div>
+        </div>
+        <div>
+          <div class="col-h" data-en="Resources" data-ar="المصادر">Resources</div>
+          <a href="https://hamel.dev/blog/posts/evals/" target="_blank" rel="noopener" class="res">Your AI Product Needs Evals<small data-en="The reference article on LLM evaluation" data-ar="المقال المرجعي عن تقييم النماذج اللغوية">The reference article on LLM evaluation</small></a>
+          <a href="https://www.anthropic.com/news/golden-gate-claude" target="_blank" rel="noopener" class="res">Anthropic Engineering Blog<small data-en="Production patterns from people running them" data-ar="أنماط إنتاجية ممن يشغّلونها فعلاً">Production patterns from people running them</small></a>
+          <a href="https://langfuse.com/" target="_blank" rel="noopener" class="res">Langfuse<small data-en="Open source LLM observability" data-ar="مراقبة نماذج لغوية مفتوحة المصدر">Open source LLM observability</small></a>
+          <a href="https://github.com/openai/evals" target="_blank" rel="noopener" class="res">OpenAI Evals<small data-en="Framework and examples for building test sets" data-ar="إطار وأمثلة لبناء مجموعات اختبار">Framework and examples for building test sets</small></a>
+        </div>
+      </div>
+      <div class="proj">
+        <div class="proj-h" data-en="Capstone" data-ar="المشروع الختامي">Capstone</div>
+        <div class="proj-t" data-en="Launch an AI product real people use" data-ar="أطلق منتج AI يستخدمه أناس حقيقيون">Launch an AI product real people use</div>
+        <div class="proj-d" data-en="Public URL, an eval suite in the repo, cost tracking, and at least 10 users who are not your friends. Write a post about what broke in production — that post is worth more than the project." data-ar="رابط عام، مجموعة تقييمات في المستودع، تتبّع للتكلفة، و10 مستخدمين على الأقل ليسوا أصدقاءك. اكتب منشوراً عمّا انهار في الإنتاج — ذلك المنشور أثمن من المشروع نفسه.">Public URL, an eval suite in the repo, cost tracking, and at least 10 users who are not your friends. Write a post about what broke in production — that post is worth more than the project.</div>
+        <div class="tags"><span class="tag">Evals</span><span class="tag">Guardrails</span><span class="tag">Observability</span></div>
+      </div>
+    </div>
+  </div>
+
+</div>
+</div>
+
+<!-- TOOLS -->
+<div class="sec">
+  <div class="sec-h" data-en="Toolchain" data-ar="سلسلة الأدوات">Toolchain</div>
+  <div class="sec-p" data-en="Everything you need. All free or free-tier." data-ar="كل ما تحتاجه. الكل مجاني أو بخطة مجانية.">Everything you need. All free or free-tier.</div>
+  <div class="tools">
+    <a href="https://colab.research.google.com/" target="_blank" rel="noopener" class="tool">
+      <span class="tool-n">Google Colab</span>
+      <span class="tool-d" data-en="Free GPU access — start here, no setup needed" data-ar="وصول مجاني لـ GPU — ابدأ هنا، بلا إعداد">Free GPU access — start here, no setup needed</span>
+      <span class="tool-c">free</span>
+    </a>
+    <a href="https://pytorch.org/" target="_blank" rel="noopener" class="tool">
+      <span class="tool-n">PyTorch</span>
+      <span class="tool-d" data-en="The research standard — what papers and labs use" data-ar="المعيار البحثي — ما تستخدمه الأوراق والمختبرات">The research standard — what papers and labs use</span>
+      <span class="tool-c">free</span>
+    </a>
+    <a href="https://scikit-learn.org/" target="_blank" rel="noopener" class="tool">
+      <span class="tool-n">scikit-learn</span>
+      <span class="tool-d" data-en="Classical ML — still solves most business problems" data-ar="ML الكلاسيكي — لا يزال يحل معظم مشاكل الأعمال">Classical ML — still solves most business problems</span>
+      <span class="tool-c">free</span>
+    </a>
+    <a href="https://huggingface.co/" target="_blank" rel="noopener" class="tool">
+      <span class="tool-n">HuggingFace</span>
+      <span class="tool-d" data-en="Pretrained models, datasets, and free hosting" data-ar="نماذج مدرّبة، بيانات، واستضافة مجانية">Pretrained models, datasets, and free hosting</span>
+      <span class="tool-c">free</span>
+    </a>
+    <a href="https://wandb.ai/" target="_blank" rel="noopener" class="tool">
+      <span class="tool-n">Weights &amp; Biases</span>
+      <span class="tool-d" data-en="Experiment tracking — free for personal projects" data-ar="تتبّع التجارب — مجاني للمشاريع الشخصية">Experiment tracking — free for personal projects</span>
+      <span class="tool-c">free tier</span>
+    </a>
+    <a href="https://www.kaggle.com/" target="_blank" rel="noopener" class="tool">
+      <span class="tool-n">Kaggle</span>
+      <span class="tool-d" data-en="Datasets, competitions, free GPU hours weekly" data-ar="بيانات، مسابقات، ساعات GPU مجانية أسبوعياً">Datasets, competitions, free GPU hours weekly</span>
+      <span class="tool-c">free</span>
+    </a>
+    <a href="https://paperswithcode.com/" target="_blank" rel="noopener" class="tool">
+      <span class="tool-n">Papers with Code</span>
+      <span class="tool-d" data-en="Research papers paired with implementations" data-ar="أوراق بحثية مقترنة بتنفيذاتها">Research papers paired with implementations</span>
+      <span class="tool-c">free</span>
+    </a>
+    <a href="https://mlflow.org/" target="_blank" rel="noopener" class="tool">
+      <span class="tool-n">MLflow</span>
+      <span class="tool-d" data-en="Open-source experiment tracking and model registry" data-ar="تتبّع تجارب وسجل نماذج مفتوح المصدر">Open-source experiment tracking and model registry</span>
+      <span class="tool-c">free</span>
+    </a>
+    <a href="https://n8n.io/" target="_blank" rel="noopener" class="tool">
+      <span class="tool-n">n8n</span>
+      <span class="tool-d" data-en="Automation workflows — self-host it free, most powerful option" data-ar="سير عمل الأتمتة — استضفه مجاناً، الخيار الأقوى">Automation workflows — self-host it free, most powerful option</span>
+      <span class="tool-c">free</span>
+    </a>
+    <a href="https://langchain-ai.github.io/langgraph/" target="_blank" rel="noopener" class="tool">
+      <span class="tool-n">LangGraph</span>
+      <span class="tool-d" data-en="Agent orchestration with explicit state and control flow" data-ar="تنسيق الوكلاء بحالة وتدفّق تحكّم صريحين">Agent orchestration with explicit state and control flow</span>
+      <span class="tool-c">free</span>
+    </a>
+    <a href="https://modelcontextprotocol.io/" target="_blank" rel="noopener" class="tool">
+      <span class="tool-n">MCP</span>
+      <span class="tool-d" data-en="Open standard for connecting tools and data to any model" data-ar="معيار مفتوح لربط الأدوات والبيانات بأي نموذج">Open standard for connecting tools and data to any model</span>
+      <span class="tool-c">free</span>
+    </a>
+    <a href="https://ollama.com/" target="_blank" rel="noopener" class="tool">
+      <span class="tool-n">Ollama</span>
+      <span class="tool-d" data-en="Run open models locally — private, offline, zero cost per call" data-ar="شغّل النماذج المفتوحة محلياً — خاص، دون إنترنت، بلا تكلفة لكل استدعاء">Run open models locally — private, offline, zero cost per call</span>
+      <span class="tool-c">free</span>
+    </a>
+    <a href="https://openrouter.ai/" target="_blank" rel="noopener" class="tool">
+      <span class="tool-n">OpenRouter</span>
+      <span class="tool-d" data-en="One API key for every major model — ideal for comparing" data-ar="مفتاح API واحد لكل النماذج الكبرى — مثالي للمقارنة">One API key for every major model — ideal for comparing</span>
+      <span class="tool-c">pay per use</span>
+    </a>
+    <a href="https://langfuse.com/" target="_blank" rel="noopener" class="tool">
+      <span class="tool-n">Langfuse</span>
+      <span class="tool-d" data-en="LLM observability — trace calls, track cost, debug agents" data-ar="مراقبة النماذج اللغوية — تتبّع الاستدعاءات والتكلفة وتصحيح الوكلاء">LLM observability — trace calls, track cost, debug agents</span>
+      <span class="tool-c">free tier</span>
+    </a>
+    <a href="https://docs.trychroma.com/" target="_blank" rel="noopener" class="tool">
+      <span class="tool-n">Chroma</span>
+      <span class="tool-d" data-en="Vector database for RAG — easiest one to start with" data-ar="قاعدة بيانات متجهية لـ RAG — الأسهل للبداية">Vector database for RAG — easiest one to start with</span>
+      <span class="tool-c">free</span>
+    </a>
+    <a href="https://www.docker.com/" target="_blank" rel="noopener" class="tool">
+      <span class="tool-n">Docker</span>
+      <span class="tool-d" data-en="Containerization — required for any ML job" data-ar="الحاويات — مطلوب لأي وظيفة ML">Containerization — required for any ML job</span>
+      <span class="tool-c">free</span>
+    </a>
+  </div>
+</div>
+
+<!-- TRAPS -->
+<div class="sec">
+  <div class="sec-h" data-en="Traps that stall people" data-ar="فخاخ تُعطّل المتعلّمين">Traps that stall people</div>
+  <div class="sec-p" data-en="These are the failure patterns, not generic advice." data-ar="هذه أنماط الفشل الحقيقية، لا نصائح عامة.">These are the failure patterns, not generic advice.</div>
+
+  <div class="trap">
+    <div class="trap-t" data-en="Tutorial hell with no original work" data-ar="جحيم الدروس بلا عمل أصيل">Tutorial hell with no original work</div>
+    <div class="trap-d" data-en="Finishing 12 courses and having zero projects where you made the decisions. Nobody hires a certificate collector. After every course, build something the course didn't tell you to build." data-ar="إنهاء 12 كورساً وصفر مشاريع اتخذت فيها القرارات بنفسك. لا أحد يوظّف جامع شهادات. بعد كل كورس، ابنِ شيئاً لم يطلبه الكورس منك.">Finishing 12 courses and having zero projects where you made the decisions. Nobody hires a certificate collector. After every course, build something the course didn't tell you to build.</div>
+  </div>
+  <div class="trap">
+    <div class="trap-t" data-en="Skipping math to get to the fun part" data-ar="تخطّي الرياضيات للوصول للجزء الممتع">Skipping math to get to the fun part</div>
+    <div class="trap-d" data-en="You can train models without math for about six months. Then you hit a bug you cannot diagnose, a paper you cannot read, and an interview question you cannot answer. The ceiling is real and it arrives on schedule." data-ar="تستطيع تدريب النماذج بلا رياضيات لستة أشهر تقريباً. ثم تصطدم بخطأ لا تستطيع تشخيصه، وورقة لا تستطيع قراءتها، وسؤال مقابلة لا تستطيع إجابته. السقف حقيقي ويصل في موعده.">You can train models without math for about six months. Then you hit a bug you cannot diagnose, a paper you cannot read, and an interview question you cannot answer. The ceiling is real and it arrives on schedule.</div>
+  </div>
+  <div class="trap">
+    <div class="trap-t" data-en="Chasing state-of-the-art instead of fundamentals" data-ar="مطاردة الأحدث بدل الأساسيات">Chasing state-of-the-art instead of fundamentals</div>
+    <div class="trap-d" data-en="New architectures release weekly. Fundamentals do not change. Someone who deeply understands gradient descent and overfitting will outperform someone who has read every paper from last month." data-ar="معماريات جديدة تصدر أسبوعياً. الأساسيات لا تتغير. من يفهم الانحدار التدرجي وفرط التخصيص بعمق سيتفوّق على من قرأ كل أوراق الشهر الماضي.">New architectures release weekly. Fundamentals do not change. Someone who deeply understands gradient descent and overfitting will outperform someone who has read every paper from last month.</div>
+  </div>
+  <div class="trap">
+    <div class="trap-t" data-en="Never deploying anything" data-ar="عدم نشر أي شيء أبداً">Never deploying anything</div>
+    <div class="trap-d" data-en="A notebook with 94% accuracy is not a project. Employers want to see something running at a URL. The gap between a working notebook and a deployed service is where most candidates get filtered out." data-ar="دفتر بدقة 94% ليس مشروعاً. أصحاب العمل يريدون رؤية شيء يعمل على رابط. الفجوة بين دفتر يعمل وخدمة منشورة هي حيث يُستبعد معظم المرشحين.">A notebook with 94% accuracy is not a project. Employers want to see something running at a URL. The gap between a working notebook and a deployed service is where most candidates get filtered out.</div>
+  </div>
+  <div class="trap">
+    <div class="trap-t" data-en="Building an agent when a function call would do" data-ar="بناء وكيل حيث يكفي استدعاء دالة">Building an agent when a function call would do</div>
+    <div class="trap-d" data-en="Agents are non-deterministic, expensive, and hard to debug. If your task has fixed steps, write fixed steps. Reach for an agent only when the path genuinely cannot be known in advance." data-ar="الوكلاء غير حتميين، مكلفون، وصعبو التصحيح. إذا كانت مهمتك ذات خطوات ثابتة، اكتب خطوات ثابتة. لا تلجأ للوكيل إلا حين يكون المسار غير معروف مسبقاً فعلاً.">Agents are non-deterministic, expensive, and hard to debug. If your task has fixed steps, write fixed steps. Reach for an agent only when the path genuinely cannot be known in advance.</div>
+  </div>
+  <div class="trap">
+    <div class="trap-t" data-en="Shipping without evals — testing by vibes" data-ar="النشر بلا تقييمات — الاختبار بالانطباع">Shipping without evals — testing by vibes</div>
+    <div class="trap-d" data-en="You changed the prompt and it feels better. Better on what? Without a test set you cannot tell improvement from regression, and every prompt edit becomes a gamble." data-ar="غيّرت الـ Prompt وشعرت أنه أفضل. أفضل في ماذا؟ بلا مجموعة اختبار لا تستطيع تمييز التحسّن من التراجع، وكل تعديل يصبح مقامرة.">You changed the prompt and it feels better. Better on what? Without a test set you cannot tell improvement from regression, and every prompt edit becomes a gamble.</div>
+  </div>
+  <div class="trap">
+    <div class="trap-t" data-en="Collecting AI tools instead of finishing anything" data-ar="جمع أدوات AI بدل إنهاء أي شيء">Collecting AI tools instead of finishing anything</div>
+    <div class="trap-d" data-en="New tools launch daily and trying them feels productive. It is not. Pick a stack, ship three real things with it, and only then evaluate whether something else is better." data-ar="أدوات جديدة تُطلق يومياً وتجربتها تشعرك بالإنتاجية. ليست كذلك. اختر حزمة، انشر بها ثلاثة أشياء حقيقية، وبعدها فقط قيّم إن كان غيرها أفضل.">New tools launch daily and trying them feels productive. It is not. Pick a stack, ship three real things with it, and only then evaluate whether something else is better.</div>
+  </div>
+  <div class="trap">
+    <div class="trap-t" data-en="Ignoring data work as beneath you" data-ar="تجاهل العمل على البيانات باعتباره أقل من مستواك">Ignoring data work as beneath you</div>
+    <div class="trap-d" data-en="Everyone wants to design architectures. The actual job is cleaning data, catching leakage, and questioning labels. Engineers who are good at this are rare and paid accordingly." data-ar="الجميع يريد تصميم المعماريات. الوظيفة الحقيقية هي تنظيف البيانات، اكتشاف التسرّب، والتشكيك في التسميات. المهندسون البارعون في هذا نادرون ويُدفع لهم بما يليق.">Everyone wants to design architectures. The actual job is cleaning data, catching leakage, and questioning labels. Engineers who are good at this are rare and paid accordingly.</div>
+  </div>
+</div>
+
+<div class="foot">
+  <span data-en="Built by" data-ar="صُنع بواسطة">Built by</span> <b>alanshlot</b> © 2026
+</div>
+
+</div>
+
+<script>
+var ar = false;
+function tog() {
+  ar = !ar;
+  var b = document.body;
+  b.setAttribute('dir', ar ? 'rtl' : 'ltr');
+  document.documentElement.setAttribute('lang', ar ? 'ar' : 'en');
+  document.getElementById('lb').textContent = ar ? 'English' : 'العربية';
+  var els = document.querySelectorAll('[data-en]');
+  for (var i = 0; i < els.length; i++) {
+    els[i].innerHTML = ar ? els[i].getAttribute('data-ar') : els[i].getAttribute('data-en');
+  }
+}
+function tn(el) {
+  var wasOpen = el.classList.contains('open');
+  var scope = el.closest('.track-body');
+  var nodes = scope.querySelectorAll('.node');
+  for (var i = 0; i < nodes.length; i++) nodes[i].classList.remove('open');
+  if (!wasOpen) el.classList.add('open');
+}
+function st(t) {
+  var on = t === 'A';
+  document.getElementById('tA').classList.toggle('on', on);
+  document.getElementById('tB').classList.toggle('on', !on);
+  document.getElementById('bodyA').classList.toggle('on', on);
+  document.getElementById('bodyB').classList.toggle('on', !on);
+  window.scrollTo({ top: document.querySelector('.tracks').offsetTop - 70, behavior: 'smooth' });
+}
+window.addEventListener('scroll', function () {
+  var h = document.documentElement;
+  var pct = (h.scrollTop / (h.scrollHeight - h.clientHeight)) * 100;
+  document.getElementById('pf').style.width = Math.min(pct, 100) + '%';
+});
+document.querySelector('#bodyA .node').classList.add('open');
+</script>
+</body>
+</html>
