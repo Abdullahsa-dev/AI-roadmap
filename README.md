@@ -2,7 +2,7 @@
 
 A bilingual (English / Arabic) interactive roadmap for getting into AI — with two separate career tracks depending on what you actually want to build.
 
-**🔗 [View the site](https://abdullahsa-dev.github.io/ai-roadmap/)**
+**🔗 [View the site](https://abdullahsa-dev.github.io/AI-roadmap/)**
 
 ---
 
